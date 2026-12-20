@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clock</title>
+    <script>
+      let a;
+      let date;
+      let time;
+      const options = {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+    };
+      setInterval(() =>{
+      a = new Date();
+      date = a.toLocaleDateString(undefined, options);
+      time = a.getHours() + ':' + a.getMinutes() + ':' + a.getSeconds();
+      document.getElementById('time').innerHTML = time + " on " + date + " (India) "
+      },1000);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  </head>
+  <body>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+ 
+
+
+<div class="container my-4">
+ <div class="card text-center">
+  <div class="card-header">
+  </div>
+  <div class="card-body">
+    <h2 class="card-title">Current Time is: <span id="time"></span></h2>
+    <p class="card-text">We are here to show you the time for different countries</p>
+    
+
+    <p class="d-inline-flex gap-1">
+  <a class="btn-solid theme-primary" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Time of different Countries
+  </a>
+</p>
+<div class="collapse" id="collapseExample">
+  <div class="card card-body">
+    <div id ="clockContainer"></div>
+    
+
+<script>
+    // List of countries with their respective IANA timezone identifiers
+    const countries = [
+        { name: "New York, USA", timezone: "America/New_York" },
+        { name: "London, UK", timezone: "Europe/London" },
+        { name: "Tokyo, Japan", timezone: "Asia/Tokyo" },
+        { name: "Sydney, Australia", timezone: "Australia/Sydney" },
+        { name: "Dubai, UAE", timezone: "Asia/Dubai" }
+    ];
+
+    // Function to create clock divs
+    function createClockDivs() {
+        const container = document.getElementById("clockContainer");
+        countries.forEach(country => {
+            const div = document.createElement("div");
+            div.className = "clock";
+            div.innerHTML = `
+                <div class="country">${country.name}</div>
+                <div class="time" id="time-${country.timezone.replace(/\//g, "_")}"></div>
+                <div class="date" id="date-${country.timezone.replace(/\//g, "_")}"></div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    // Function to update clocks
+    function updateClocks() {
+        countries.forEach(country => {
+            const now = new Date();
+            const timeFormatter = new Intl.DateTimeFormat("en-US", {
+                timeZone: country.timezone,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+            const dateFormatter = new Intl.DateTimeFormat("en-US", {
+                timeZone: country.timezone,
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+            document.getElementById(`time-${country.timezone.replace(/\//g, "_")}`).textContent = timeFormatter.format(now);
+            document.getElementById(`date-${country.timezone.replace(/\//g, "_")}`).textContent = dateFormatter.format(now);
+        });
+    }
+
+    // Initialize and start updating
+    createClockDivs();
+    updateClocks();
+    setInterval(updateClocks, 1000); // Update every second
+</script>
+
+
+  </div>
+</div>
+  </div>
+  <div class="card-footer fg-2">
+    Have a nice day!
+  </div>
+</div>
+</div>
+<style>
+.clock {
+    border: 1px solid #d05555;
+    border-radius: 10px;
+    margin: 15px;
+    padding: 15px;
+    background-color: #ccd7e2;
+}
+
+.clock h4 {
+    color: #0d6efd;
+}
+
+.clock p {
+    font-size: 18px;
+    margin: 5px;
+
+.collapseExample .card-body{
+     border : 3px solid #d05555;
+     border-radius: 15px;
+     padding: 20px;
+
+}
+}
+</style>
+  </body>
+</html>
